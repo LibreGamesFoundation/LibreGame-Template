@@ -5,6 +5,7 @@ type="CompressedTexture2D"
 uid="uid://draah8air0fmw"
 path="res://.godot/imported/Level3DNode.svg-c9f5eb96ba46201a97ee5d9bef8be2db.ctex"
 metadata={
+"has_editor_variant": true,
 "vram_texture": false
 }
 
@@ -39,5 +40,5 @@ process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
 svg/scale=1.0
-editor/scale_with_editor_scale=false
+editor/scale_with_editor_scale=true
 editor/convert_colors_with_editor_theme=false

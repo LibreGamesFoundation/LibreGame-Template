@@ -15,6 +15,10 @@ run/main_scene="uid://cog2rtg4qdbd4"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://b0r4mgjpojh8t"
+
 [autoload]
 
 AudioManager="*uid://ccreb787iuo3"
@@ -27,7 +31,13 @@ SettingsManager="*uid://cvha6ev78285"
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
-window/stretch/mode="viewport"
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[gui]
+
+theme/default_theme_scale=2.0
+theme/custom="res://scenes/user_interface/ui_theme.tres"
 
 [input]
 

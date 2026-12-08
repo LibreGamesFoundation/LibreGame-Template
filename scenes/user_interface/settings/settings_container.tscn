@@ -1,58 +1,86 @@
 [gd_scene format=3 uid="uid://rc1k3pa7d71h"]
 
-[ext_resource type="Theme" uid="uid://bqdt1tfgaool7" path="res://scenes/user_interface/main_menu.theme" id="1_s0t46"]
+[ext_resource type="Theme" path="res://scenes/user_interface/ui_theme.tres" id="1_s0t46"]
 [ext_resource type="Script" uid="uid://caovjnh8rmxk6" path="res://scenes/user_interface/settings/settings_container.gd" id="2_eq17k"]
 [ext_resource type="PackedScene" uid="uid://42kkfy3k6qdi" path="res://scenes/user_interface/settings/keybind_h_box.tscn" id="3_gfpi5"]
 
-[node name="SettingsContainer" type="VBoxContainer" unique_id=845916395 node_paths=PackedStringArray("master_slider", "music_slider", "sfx_slider", "window_mode_option", "vsync_checkbox", "max_fps_spinbox", "keybind_list", "audio_button", "audio_control", "video_button", "video_control", "keybind_button", "keybind_control", "back_button")]
+[ext_resource type="PackedScene" path="res://scenes/user_interface/settings/audio_bus_h_box.tscn" id="4_audio"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_nav"]
+
+[node name="SettingsContainer" type="VBoxContainer" unique_id=845916395 node_paths=PackedStringArray("audio_list", "window_mode_option", "vsync_checkbox", "max_fps_spinbox", "resolution_option", "keybind_list", "mouse_sensitivity_slider", "mouse_sensitivity_label", "joy_sensitivity_slider", "joy_sensitivity_label", "invert_x_checkbox", "invert_y_checkbox", "audio_button", "audio_control", "video_button", "video_control", "keybind_button", "keybind_control", "back_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme = ExtResource("1_s0t46")
 script = ExtResource("2_eq17k")
-master_slider = NodePath("ScrollContainer/VBoxContainer/AudioControl/MasterHBox/HSlider")
-music_slider = NodePath("ScrollContainer/VBoxContainer/AudioControl/MusicHBox/HSlider")
-sfx_slider = NodePath("ScrollContainer/VBoxContainer/AudioControl/SFXHBox/HSlider")
-window_mode_option = NodePath("ScrollContainer/VBoxContainer/VideoControl/WindowModeHBox/OptionButton")
-vsync_checkbox = NodePath("ScrollContainer/VBoxContainer/VideoControl/VsyncHBox/CheckBox")
-max_fps_spinbox = NodePath("ScrollContainer/VBoxContainer/VideoControl/FPSHBox/SpinBox")
-keybind_list = NodePath("ScrollContainer/VBoxContainer/KeybindList")
+audio_list = NodePath("ScrollContainer/MarginContainer/VBoxContainer/AudioControl")
+audio_row_scene = ExtResource("4_audio")
+window_mode_option = NodePath("ScrollContainer/MarginContainer/VBoxContainer/VideoControl/WindowModeHBox/OptionButton")
+vsync_checkbox = NodePath("ScrollContainer/MarginContainer/VBoxContainer/VideoControl/VsyncHBox/CheckBox")
+max_fps_spinbox = NodePath("ScrollContainer/MarginContainer/VBoxContainer/VideoControl/FPSHBox/SpinBox")
+keybind_list = NodePath("ScrollContainer/MarginContainer/VBoxContainer/ControlsControl/KeybindList")
+mouse_sensitivity_slider = NodePath("ScrollContainer/MarginContainer/VBoxContainer/ControlsControl/MouseSensHBox/HSlider")
+mouse_sensitivity_label = NodePath("ScrollContainer/MarginContainer/VBoxContainer/ControlsControl/MouseSensHBox/ValueLabel")
+joy_sensitivity_slider = NodePath("ScrollContainer/MarginContainer/VBoxContainer/ControlsControl/JoySensHBox/HSlider")
+joy_sensitivity_label = NodePath("ScrollContainer/MarginContainer/VBoxContainer/ControlsControl/JoySensHBox/ValueLabel")
+invert_x_checkbox = NodePath("ScrollContainer/MarginContainer/VBoxContainer/ControlsControl/InvertXHBox/CheckBox")
+invert_y_checkbox = NodePath("ScrollContainer/MarginContainer/VBoxContainer/ControlsControl/InvertYHBox/CheckBox")
+resolution_option = NodePath("ScrollContainer/MarginContainer/VBoxContainer/VideoControl/ResolutionHBox/OptionButton")
 keybind_row_scene = ExtResource("3_gfpi5")
 audio_button = NodePath("NavContainer/AudioButton")
-audio_control = NodePath("ScrollContainer/VBoxContainer/AudioControl")
+audio_control = NodePath("ScrollContainer/MarginContainer/VBoxContainer/AudioControl")
 video_button = NodePath("NavContainer/VideoButton")
-video_control = NodePath("ScrollContainer/VBoxContainer/VideoControl")
+video_control = NodePath("ScrollContainer/MarginContainer/VBoxContainer/VideoControl")
 keybind_button = NodePath("NavContainer/KeybindButton")
-keybind_control = NodePath("ScrollContainer/VBoxContainer/KeybindList")
+keybind_control = NodePath("ScrollContainer/MarginContainer/VBoxContainer/ControlsControl")
 back_button = NodePath("BackButton")
 
 [node name="TitleLabel" type="Label" parent="." unique_id=2081249040]
 layout_mode = 2
-theme = ExtResource("1_s0t46")
+theme_type_variation = &"TitleLabel"
 text = "LibreGame"
 horizontal_alignment = 1
 
 [node name="MenuLabel" type="Label" parent="." unique_id=1319661285]
 layout_mode = 2
-theme = ExtResource("1_s0t46")
-theme_override_font_sizes/font_size = 48
+theme_type_variation = &"HeaderLabel"
 text = "Settings"
 horizontal_alignment = 1
+
+[node name="HSeparatorTop" type="HSeparator" parent="." unique_id=957966851]
+layout_mode = 2
 
 [node name="NavContainer" type="HBoxContainer" parent="." unique_id=341997210]
 layout_mode = 2
 
 [node name="AudioButton" type="Button" parent="NavContainer" unique_id=668489904]
+custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_horizontal = 3
-text = "AUDIO"
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_nav")
+text = "Audio"
 
 [node name="VideoButton" type="Button" parent="NavContainer" unique_id=925539565]
+custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_horizontal = 3
-text = "VIDEO"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_nav")
+text = "Video"
 
 [node name="KeybindButton" type="Button" parent="NavContainer" unique_id=1733536108]
+custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_horizontal = 3
-text = "CONTROLS"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_nav")
+text = "Controls"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=247375151]
 layout_mode = 2
@@ -61,104 +89,178 @@ follow_focus = true
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=2144863545]
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer" unique_id=247375152]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/MarginContainer" unique_id=2144863545]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="AudioControl" type="VBoxContainer" parent="ScrollContainer/VBoxContainer" unique_id=541869572]
+[node name="AudioControl" type="VBoxContainer" parent="ScrollContainer/MarginContainer/VBoxContainer" unique_id=541869572]
 layout_mode = 2
 
-[node name="MasterHBox" type="HBoxContainer" parent="ScrollContainer/VBoxContainer/AudioControl" unique_id=1709856987]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer/AudioControl/MasterHBox" unique_id=1575897706]
-layout_mode = 2
-text = "Master Volume"
-
-[node name="HSlider" type="HSlider" parent="ScrollContainer/VBoxContainer/AudioControl/MasterHBox" unique_id=932090631]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-max_value = 1.0
-step = 0.1
-
-[node name="MusicHBox" type="HBoxContainer" parent="ScrollContainer/VBoxContainer/AudioControl" unique_id=360184179]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer/AudioControl/MusicHBox" unique_id=666470871]
-layout_mode = 2
-text = "Music Volume"
-
-[node name="HSlider" type="HSlider" parent="ScrollContainer/VBoxContainer/AudioControl/MusicHBox" unique_id=488944089]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-max_value = 1.0
-step = 0.1
-
-[node name="SFXHBox" type="HBoxContainer" parent="ScrollContainer/VBoxContainer/AudioControl" unique_id=1511025997]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer/AudioControl/SFXHBox" unique_id=867449513]
-layout_mode = 2
-text = "SFX Volume"
-
-[node name="HSlider" type="HSlider" parent="ScrollContainer/VBoxContainer/AudioControl/SFXHBox" unique_id=839509657]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-max_value = 1.0
-step = 0.1
-
-[node name="VideoControl" type="VBoxContainer" parent="ScrollContainer/VBoxContainer" unique_id=1666360475]
+[node name="VideoControl" type="VBoxContainer" parent="ScrollContainer/MarginContainer/VBoxContainer" unique_id=1666360475]
 visible = false
 layout_mode = 2
 
-[node name="WindowModeHBox" type="HBoxContainer" parent="ScrollContainer/VBoxContainer/VideoControl" unique_id=1436576704]
+[node name="WindowModeHBox" type="HBoxContainer" parent="ScrollContainer/MarginContainer/VBoxContainer/VideoControl" unique_id=1436576704]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer/VideoControl/WindowModeHBox" unique_id=43857768]
+[node name="Label" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer/VideoControl/WindowModeHBox" unique_id=43857768]
 layout_mode = 2
+size_flags_horizontal = 3
 text = "Window Mode"
 
-[node name="OptionButton" type="OptionButton" parent="ScrollContainer/VBoxContainer/VideoControl/WindowModeHBox" unique_id=2027140471]
+[node name="OptionButton" type="OptionButton" parent="ScrollContainer/MarginContainer/VBoxContainer/VideoControl/WindowModeHBox" unique_id=2027140471]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
 
-[node name="VsyncHBox" type="HBoxContainer" parent="ScrollContainer/VBoxContainer/VideoControl" unique_id=508864144]
+[node name="ResolutionHBox" type="HBoxContainer" parent="ScrollContainer/MarginContainer/VBoxContainer/VideoControl" unique_id=508864150]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer/VideoControl/VsyncHBox" unique_id=1014052091]
+[node name="Label" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer/VideoControl/ResolutionHBox" unique_id=508864151]
 layout_mode = 2
+size_flags_horizontal = 3
+text = "Resolution"
+
+[node name="OptionButton" type="OptionButton" parent="ScrollContainer/MarginContainer/VBoxContainer/VideoControl/ResolutionHBox" unique_id=508864152]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
+
+[node name="VsyncHBox" type="HBoxContainer" parent="ScrollContainer/MarginContainer/VBoxContainer/VideoControl" unique_id=508864144]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer/VideoControl/VsyncHBox" unique_id=1014052091]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "Vsync"
 
-[node name="CheckBox" type="CheckBox" parent="ScrollContainer/VBoxContainer/VideoControl/VsyncHBox" unique_id=1745374821]
+[node name="CheckBox" type="CheckBox" parent="ScrollContainer/MarginContainer/VBoxContainer/VideoControl/VsyncHBox" unique_id=1745374821]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
 
-[node name="FPSHBox" type="HBoxContainer" parent="ScrollContainer/VBoxContainer/VideoControl" unique_id=1264073272]
+[node name="FPSHBox" type="HBoxContainer" parent="ScrollContainer/MarginContainer/VBoxContainer/VideoControl" unique_id=1264073272]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer/VideoControl/FPSHBox" unique_id=104669710]
-layout_mode = 2
-text = "FPS"
-
-[node name="SpinBox" type="SpinBox" parent="ScrollContainer/VBoxContainer/VideoControl/FPSHBox" unique_id=635272956]
+[node name="Label" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer/VideoControl/FPSHBox" unique_id=104669710]
 layout_mode = 2
 size_flags_horizontal = 3
+text = "Max FPS"
+
+[node name="SpinBox" type="SpinBox" parent="ScrollContainer/MarginContainer/VBoxContainer/VideoControl/FPSHBox" unique_id=635272956]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
 max_value = 240.0
 value = 60.0
 
-[node name="KeybindList" type="VBoxContainer" parent="ScrollContainer/VBoxContainer" unique_id=889859312]
+[node name="ControlsControl" type="VBoxContainer" parent="ScrollContainer/MarginContainer/VBoxContainer" unique_id=889859320]
 visible = false
+layout_mode = 2
+
+[node name="LookHeader" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer/ControlsControl" unique_id=889859321]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "Look Sensitivity"
+
+[node name="MouseSensHBox" type="HBoxContainer" parent="ScrollContainer/MarginContainer/VBoxContainer/ControlsControl" unique_id=889859322]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer/ControlsControl/MouseSensHBox" unique_id=889859323]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Mouse"
+
+[node name="HSlider" type="HSlider" parent="ScrollContainer/MarginContainer/VBoxContainer/ControlsControl/MouseSensHBox" unique_id=889859324]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
+size_flags_vertical = 4
+min_value = 0.1
+max_value = 3.0
+step = 0.05
+value = 1.0
+
+[node name="ValueLabel" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer/ControlsControl/MouseSensHBox" unique_id=889859325]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+text = "1.00x"
+horizontal_alignment = 2
+
+[node name="JoySensHBox" type="HBoxContainer" parent="ScrollContainer/MarginContainer/VBoxContainer/ControlsControl" unique_id=889859326]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer/ControlsControl/JoySensHBox" unique_id=889859327]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Controller"
+
+[node name="HSlider" type="HSlider" parent="ScrollContainer/MarginContainer/VBoxContainer/ControlsControl/JoySensHBox" unique_id=889859328]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
+size_flags_vertical = 4
+min_value = 0.1
+max_value = 3.0
+step = 0.05
+value = 1.0
+
+[node name="ValueLabel" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer/ControlsControl/JoySensHBox" unique_id=889859329]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+text = "1.00x"
+horizontal_alignment = 2
+
+[node name="InvertXHBox" type="HBoxContainer" parent="ScrollContainer/MarginContainer/VBoxContainer/ControlsControl" unique_id=889859340]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer/ControlsControl/InvertXHBox" unique_id=889859341]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Invert Horizontal"
+
+[node name="CheckBox" type="CheckBox" parent="ScrollContainer/MarginContainer/VBoxContainer/ControlsControl/InvertXHBox" unique_id=889859342]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
+
+[node name="InvertYHBox" type="HBoxContainer" parent="ScrollContainer/MarginContainer/VBoxContainer/ControlsControl" unique_id=889859343]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer/ControlsControl/InvertYHBox" unique_id=889859344]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Invert Vertical"
+
+[node name="CheckBox" type="CheckBox" parent="ScrollContainer/MarginContainer/VBoxContainer/ControlsControl/InvertYHBox" unique_id=889859345]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/MarginContainer/VBoxContainer/ControlsControl" unique_id=889859330]
+layout_mode = 2
+
+[node name="KeybindHeader" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer/ControlsControl" unique_id=889859331]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "Key Bindings"
+
+[node name="KeybindList" type="VBoxContainer" parent="ScrollContainer/MarginContainer/VBoxContainer/ControlsControl" unique_id=889859312]
 layout_mode = 2
 
 [node name="HSeparator" type="HSeparator" parent="." unique_id=957966850]
 layout_mode = 2
-theme = ExtResource("1_s0t46")
 
 [node name="BackButton" type="Button" parent="." unique_id=311618177]
+custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 size_flags_vertical = 8
-theme = ExtResource("1_s0t46")
 text = "Back"

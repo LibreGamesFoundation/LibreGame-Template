@@ -7,9 +7,13 @@ extends Node
 ## and unaffected by [method SaveManager.delete_save].
 
 signal audio_bus_volume_changed(bus_name : StringName, old_volume : float, new_volume : float)
+## Emitted when buses are added, removed, renamed or reordered at runtime.
+signal audio_buses_changed()
 signal video_settings_changed()
 signal keybind_changed(action : StringName, events : Array[InputEvent])
 signal keybind_conflict(action : StringName, conflicting_action : StringName, event : InputEvent)
+signal look_sensitivity_changed()
+signal look_invert_changed()
 signal settings_applied()
 signal settings_reset()
 
@@ -20,9 +24,15 @@ enum WindowMode {
 }
 
 @export_category("Audio Settings")
-## Buses exposed to the settings system. Each is saved/loaded and controllable
-## via [method set_bus_volume]. Must match bus names configured in the Audio bus layout.
-@export var audio_buses : Array[StringName] = [&"Master", &"Music", &"SFX"]
+## Bus names hidden from the settings system (no slider, not saved). Every
+## other bus in the active Audio bus layout is exposed automatically.
+@export var excluded_audio_buses : Array[StringName] = []
+
+## Buses exposed to the settings system, read live from [AudioServer] in bus
+## layout order, minus [member excluded_audio_buses]. Each is saved/loaded and
+## controllable via [method set_bus_volume].
+var audio_buses : Array[StringName]:
+	get = get_audio_buses
 @export_range(0.0, 1.0, 0.01) var default_bus_volume : float = 1.0
 
 @export_category("Video Settings")
@@ -30,11 +40,36 @@ enum WindowMode {
 @export var default_vsync_enabled : bool = true
 ## 0 disables the frame rate cap.
 @export var default_max_fps : int = 60
+## Window size used in windowed and borderless windowed modes. If it doesn't fit
+## the current screen, the largest entry of [member available_resolutions] that
+## fits is used instead.
+@export var default_resolution : Vector2i = Vector2i(1920, 1080)
+## Window sizes offered in the settings menu. Entries larger than the current
+## screen are filtered out by [method get_available_resolutions].
+@export var available_resolutions : Array[Vector2i] = [
+	Vector2i(1280, 720),
+	Vector2i(1366, 768),
+	Vector2i(1600, 900),
+	Vector2i(1920, 1080),
+	Vector2i(2560, 1440),
+	Vector2i(3840, 2160),
+]
 
 @export_category("Control Settings")
 ## Action name prefixes excluded from [method get_remappable_actions]
 ## (built-in UI actions by default).
 @export var excluded_action_prefixes : Array[String] = ["ui_"]
+## Default look sensitivity multipliers. Applied on top of the base sensitivity
+## configured on each [AnalogCaptureNode], so 1.0 means "as tuned in the editor".
+@export_range(0.1, 5.0, 0.05) var default_mouse_sensitivity : float = 1.0
+@export_range(0.1, 5.0, 0.05) var default_joy_sensitivity : float = 1.0
+## Allowed range for the sensitivity multipliers.
+@export var sensitivity_min : float = 0.1
+@export var sensitivity_max : float = 3.0
+## Default invert look toggles. These flip whatever invert setting is configured
+## on each [AnalogCaptureNode].
+@export var default_invert_look_x : bool = false
+@export var default_invert_look_y : bool = false
 
 @export_category("Debug")
 @export var debug : bool = false
@@ -43,6 +78,11 @@ var _bus_volumes : Dictionary = {}
 var _window_mode : WindowMode
 var _vsync_enabled : bool
 var _max_fps : int
+var _mouse_sensitivity : float
+var _joy_sensitivity : float
+var _invert_look_x : bool
+var _invert_look_y : bool
+var _resolution : Vector2i
 var _default_bindings : Dictionary = {}
 var _saveable : SaveComponent
 
@@ -53,8 +93,15 @@ func _ready() -> void:
 	_window_mode = default_window_mode
 	_vsync_enabled = default_vsync_enabled
 	_max_fps = default_max_fps
+	_mouse_sensitivity = default_mouse_sensitivity
+	_joy_sensitivity = default_joy_sensitivity
+	_invert_look_x = default_invert_look_x
+	_invert_look_y = default_invert_look_y
+	_resolution = _fit_resolution(default_resolution)
 	for bus_name in audio_buses:
 		_bus_volumes[bus_name] = default_bus_volume
+	AudioServer.bus_layout_changed.connect(_on_bus_layout_changed)
+	AudioServer.bus_renamed.connect(_on_bus_renamed)
 
 	_saveable = SaveComponent.new()
 	_saveable.target = self
@@ -111,6 +158,17 @@ func set_bus_volume(bus_name : StringName, linear_volume : float) -> void:
 	audio_bus_volume_changed.emit(bus_name, old_volume, linear_volume)
 
 
+## Returns every bus in the active layout, in order, except
+## [member excluded_audio_buses].
+func get_audio_buses() -> Array[StringName]:
+	var buses : Array[StringName] = []
+	for i in AudioServer.bus_count:
+		var bus_name : StringName = AudioServer.get_bus_name(i)
+		if not excluded_audio_buses.has(bus_name):
+			buses.append(bus_name)
+	return buses
+
+
 ## Returns the current linear volume (0.0–1.0) for [param bus_name].
 func get_bus_volume(bus_name : StringName) -> float:
 	return _bus_volumes.get(bus_name, default_bus_volume)
@@ -134,6 +192,29 @@ func set_max_fps(fps : int) -> void:
 	_apply_video_settings()
 
 
+## Sets the window size used in windowed and borderless windowed modes. Has no
+## visible effect in fullscreen until the window mode changes back.
+func set_resolution(size : Vector2i) -> void:
+	_resolution = _fit_resolution(size)
+	_apply_video_settings()
+
+
+## Returns [member available_resolutions] filtered to sizes that fit the screen
+## the window is on. Always returns at least the smallest entry.
+func get_available_resolutions() -> Array[Vector2i]:
+	var screen_size : Vector2i = _get_screen_size()
+	var result : Array[Vector2i] = []
+	for res in available_resolutions:
+		if res.x <= screen_size.x and res.y <= screen_size.y:
+			result.append(res)
+	if result.is_empty() and not available_resolutions.is_empty():
+		result.append(available_resolutions[0])
+	return result
+
+
+func get_resolution() -> Vector2i:
+	return _resolution
+
 func get_window_mode() -> WindowMode:
 	return _window_mode
 
@@ -145,6 +226,50 @@ func get_max_fps() -> int:
 
 
 # --- Controls ---
+
+## Sets the mouse look sensitivity multiplier (clamped to
+## [member sensitivity_min]..[member sensitivity_max]).
+func set_mouse_sensitivity(value : float) -> void:
+	_mouse_sensitivity = clampf(value, sensitivity_min, sensitivity_max)
+	if debug: print("SettingsManager: mouse sensitivity %.2f" % _mouse_sensitivity)
+	look_sensitivity_changed.emit()
+
+
+## Sets the controller look sensitivity multiplier (clamped to
+## [member sensitivity_min]..[member sensitivity_max]).
+func set_joy_sensitivity(value : float) -> void:
+	_joy_sensitivity = clampf(value, sensitivity_min, sensitivity_max)
+	if debug: print("SettingsManager: controller sensitivity %.2f" % _joy_sensitivity)
+	look_sensitivity_changed.emit()
+
+
+func get_mouse_sensitivity() -> float:
+	return _mouse_sensitivity
+
+func get_joy_sensitivity() -> float:
+	return _joy_sensitivity
+
+
+## Inverts horizontal look (mouse and controller).
+func set_invert_look_x(enabled : bool) -> void:
+	_invert_look_x = enabled
+	if debug: print("SettingsManager: invert look X %s" % enabled)
+	look_invert_changed.emit()
+
+
+## Inverts vertical look (mouse and controller).
+func set_invert_look_y(enabled : bool) -> void:
+	_invert_look_y = enabled
+	if debug: print("SettingsManager: invert look Y %s" % enabled)
+	look_invert_changed.emit()
+
+
+func get_invert_look_x() -> bool:
+	return _invert_look_x
+
+func get_invert_look_y() -> bool:
+	return _invert_look_y
+
 
 ## Returns all remappable action names (excludes [member excluded_action_prefixes]).
 func get_remappable_actions() -> Array[StringName]:
@@ -213,7 +338,12 @@ func reset_all_to_defaults() -> void:
 	_window_mode = default_window_mode
 	_vsync_enabled = default_vsync_enabled
 	_max_fps = default_max_fps
+	_resolution = _fit_resolution(default_resolution)
 	_apply_video_settings()
+	set_mouse_sensitivity(default_mouse_sensitivity)
+	set_joy_sensitivity(default_joy_sensitivity)
+	set_invert_look_x(default_invert_look_x)
+	set_invert_look_y(default_invert_look_y)
 	reset_all_keybinds_to_default()
 
 	if debug: print("SettingsManager: reset all settings to defaults")
@@ -225,8 +355,8 @@ func reset_all_to_defaults() -> void:
 
 func get_save_data() -> Dictionary:
 	var audio_out : Dictionary = {}
-	for bus_name in _bus_volumes.keys():
-		audio_out[String(bus_name)] = _bus_volumes[bus_name]
+	for bus_name in audio_buses:
+		audio_out[String(bus_name)] = get_bus_volume(bus_name)
 
 	return {
 		"audio": audio_out,
@@ -234,8 +364,16 @@ func get_save_data() -> Dictionary:
 			"window_mode": _window_mode,
 			"vsync_enabled": _vsync_enabled,
 			"max_fps": _max_fps,
+			"resolution_width": _resolution.x,
+			"resolution_height": _resolution.y,
 		},
 		"controls": _serialize_all_bindings(),
+		"look": {
+			"mouse_sensitivity": _mouse_sensitivity,
+			"joy_sensitivity": _joy_sensitivity,
+			"invert_x": _invert_look_x,
+			"invert_y": _invert_look_y,
+		},
 	}
 
 
@@ -248,9 +386,19 @@ func load_save_data(data : Dictionary) -> void:
 	_window_mode = video_data.get("window_mode", default_window_mode)
 	_vsync_enabled = video_data.get("vsync_enabled", default_vsync_enabled)
 	_max_fps = video_data.get("max_fps", default_max_fps)
+	_resolution = _fit_resolution(Vector2i(
+		int(video_data.get("resolution_width", default_resolution.x)),
+		int(video_data.get("resolution_height", default_resolution.y))
+	))
 	_apply_video_settings()
 
 	_deserialize_all_bindings(data.get("controls", {}))
+
+	var look_data : Dictionary = data.get("look", {})
+	set_mouse_sensitivity(look_data.get("mouse_sensitivity", default_mouse_sensitivity))
+	set_joy_sensitivity(look_data.get("joy_sensitivity", default_joy_sensitivity))
+	set_invert_look_x(look_data.get("invert_x", default_invert_look_x))
+	set_invert_look_y(look_data.get("invert_y", default_invert_look_y))
 
 	if debug: print("SettingsManager: loaded and applied saved settings")
 	settings_applied.emit()
@@ -264,11 +412,13 @@ func _apply_video_settings() -> void:
 		WindowMode.WINDOWED:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 			DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, false)
+			_apply_window_size()
 		WindowMode.FULLSCREEN:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 		WindowMode.BORDERLESS_WINDOWED:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 			DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, true)
+			_apply_window_size()
 
 	DisplayServer.window_set_vsync_mode(
 		DisplayServer.VSYNC_ENABLED if _vsync_enabled else DisplayServer.VSYNC_DISABLED
@@ -277,6 +427,52 @@ func _apply_video_settings() -> void:
 
 	if debug: print("SettingsManager: applied video (mode %s, vsync %s, max_fps %d)" % [WindowMode.keys()[_window_mode], _vsync_enabled, _max_fps])
 	video_settings_changed.emit()
+
+
+func _on_bus_layout_changed() -> void:
+	# Re-apply stored volumes so newly added buses pick up a value and any
+	# bus whose volume was reset by the layout change gets it back.
+	for bus_name in audio_buses:
+		set_bus_volume(bus_name, _bus_volumes.get(bus_name, default_bus_volume))
+	audio_buses_changed.emit()
+
+
+func _on_bus_renamed(_bus_index : int, old_name : StringName, new_name : StringName) -> void:
+	if _bus_volumes.has(old_name):
+		_bus_volumes[new_name] = _bus_volumes[old_name]
+		_bus_volumes.erase(old_name)
+	audio_buses_changed.emit()
+
+
+## Resizes and re-centers the window, but only when the size actually changes,
+## so toggling unrelated video settings doesn't make the window jump.
+func _apply_window_size() -> void:
+	var window : Window = get_tree().root
+	if window.size == _resolution:
+		return
+	window.size = _resolution
+	var screen : int = window.current_screen
+	var screen_rect : Rect2i = DisplayServer.screen_get_usable_rect(screen)
+	window.position = screen_rect.position + Vector2i((Vector2(screen_rect.size - _resolution) * 0.5).floor())
+
+
+## Usable size of the window's screen. Falls back to a huge size when the
+## screen is unknown (headless), so nothing gets filtered out.
+func _get_screen_size() -> Vector2i:
+	var size : Vector2i = DisplayServer.screen_get_usable_rect(DisplayServer.window_get_current_screen()).size
+	if size.x <= 0 or size.y <= 0:
+		return Vector2i(1 << 30, 1 << 30)
+	return size
+
+
+## Returns [param size] if it fits the screen, otherwise the largest
+## [member available_resolutions] entry that does.
+func _fit_resolution(size : Vector2i) -> Vector2i:
+	var screen_size : Vector2i = _get_screen_size()
+	if size.x > 0 and size.y > 0 and size.x <= screen_size.x and size.y <= screen_size.y:
+		return size
+	var fitting : Array[Vector2i] = get_available_resolutions()
+	return fitting.back() if not fitting.is_empty() else size
 
 
 func _capture_default_bindings() -> void:
