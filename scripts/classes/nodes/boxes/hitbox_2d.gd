@@ -1,4 +1,4 @@
-@icon("res://assets/components/Hitbox2DNode.svg")
+@icon("res://assets/nodes/2d/Hitbox2DNode.svg")
 class_name Hitbox2D
 extends Area2DExt
 ## Deals damage to any [Hurtbox2D] it overlaps.

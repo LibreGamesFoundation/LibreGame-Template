@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://kp3yeyk8fia7"
-path="res://.godot/imported/Hitbox2DNode.svg-d69a95f3e18824e4ae6b4ce9c3cbef95.ctex"
+uid="uid://d01pma42tiu22"
+path="res://.godot/imported/Level2DNode.svg-e690f054236037eadf5ac27108ceb4c1.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/components/Hitbox2DNode.svg"
-dest_files=["res://.godot/imported/Hitbox2DNode.svg-d69a95f3e18824e4ae6b4ce9c3cbef95.ctex"]
+source_file="res://assets/nodes/2d/Level2DNode.svg"
+dest_files=["res://.godot/imported/Level2DNode.svg-e690f054236037eadf5ac27108ceb4c1.ctex"]
 
 [params]
 

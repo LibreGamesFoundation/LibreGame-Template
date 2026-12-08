@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://6oidrfg6hreg"
-path="res://.godot/imported/InventoryComponentNode.svg-159d01e49d3f8e97336d8dab6f5672ce.ctex"
+uid="uid://kp3yeyk8fia7"
+path="res://.godot/imported/Hitbox2DNode.svg-f2d861a29ecbe9c5726670b6bab71a30.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/components/InventoryComponentNode.svg"
-dest_files=["res://.godot/imported/InventoryComponentNode.svg-159d01e49d3f8e97336d8dab6f5672ce.ctex"]
+source_file="res://assets/nodes/2d/Hitbox2DNode.svg"
+dest_files=["res://.godot/imported/Hitbox2DNode.svg-f2d861a29ecbe9c5726670b6bab71a30.ctex"]
 
 [params]
 

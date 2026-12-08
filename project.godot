@@ -34,6 +34,13 @@ window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[file_customization]
+
+folder_colors={
+"res://assets/dev_assets/": "orange",
+"res://assets/nodes/": "orange"
+}
+
 [gui]
 
 theme/default_theme_scale=2.0

@@ -1,4 +1,4 @@
-@icon("res://assets/components/StateNode.svg")
+@icon("res://assets/nodes/StateNode.svg")
 class_name State
 extends NodeExt
 ## Base class for any StateMachine setup

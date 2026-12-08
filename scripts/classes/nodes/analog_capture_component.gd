@@ -1,4 +1,4 @@
-@icon("res://assets/components/AnalogCaptureComponentNode.svg")
+@icon("res://assets/nodes/node/AnalogCaptureComponentNode.svg")
 class_name AnalogCaptureNode
 extends NodeExt
 ## Used for getting mouse and joystick movement.

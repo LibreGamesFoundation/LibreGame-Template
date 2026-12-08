@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d01pma42tiu22"
-path="res://.godot/imported/Level2DNode.svg-4160e7eb8cac63b1edbc4f7c4d1cc36f.ctex"
+uid="uid://c2bmar6q4ijfw"
+path="res://.godot/imported/Hurtbox2DNode.svg-d8c8e2befa41a4b32de09b7d9bffb4d7.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/components/Level2DNode.svg"
-dest_files=["res://.godot/imported/Level2DNode.svg-4160e7eb8cac63b1edbc4f7c4d1cc36f.ctex"]
+source_file="res://assets/nodes/2d/Hurtbox2DNode.svg"
+dest_files=["res://.godot/imported/Hurtbox2DNode.svg-d8c8e2befa41a4b32de09b7d9bffb4d7.ctex"]
 
 [params]
 

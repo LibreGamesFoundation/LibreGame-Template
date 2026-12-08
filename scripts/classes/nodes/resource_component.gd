@@ -1,4 +1,4 @@
-@icon("res://assets/components/ResourceComponentNode.svg")
+@icon("res://assets/nodes/node/ResourceComponentNode.svg")
 class_name ResourceNode
 extends NodeExt
 ## Component for creating and managing any type of singular resource.

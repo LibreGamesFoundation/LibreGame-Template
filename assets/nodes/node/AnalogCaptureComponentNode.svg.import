@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b5ufymn0pg3lm"
-path="res://.godot/imported/StateMachineNode.svg-dfd345e50e9eedb5d7f0cbcd7aed6191.ctex"
+uid="uid://cc10ata5xeul"
+path="res://.godot/imported/AnalogCaptureComponentNode.svg-f291ff3bf2ba2cd1677e38d5dd1dacb7.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/components/StateMachineNode.svg"
-dest_files=["res://.godot/imported/StateMachineNode.svg-dfd345e50e9eedb5d7f0cbcd7aed6191.ctex"]
+source_file="res://assets/nodes/node/AnalogCaptureComponentNode.svg"
+dest_files=["res://.godot/imported/AnalogCaptureComponentNode.svg-f291ff3bf2ba2cd1677e38d5dd1dacb7.ctex"]
 
 [params]
 

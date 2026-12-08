@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c4gbibf54cb5"
-path="res://.godot/imported/InteractionArea3DNode.svg-0f20409d741f57b80f7df910ab373e85.ctex"
+uid="uid://d2n6bytxa1lem"
+path="res://.godot/imported/ResourceComponentNode.svg-e92d460263e03290eb2c19c0ff7aad4a.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/components/InteractionArea3DNode.svg"
-dest_files=["res://.godot/imported/InteractionArea3DNode.svg-0f20409d741f57b80f7df910ab373e85.ctex"]
+source_file="res://assets/nodes/node/ResourceComponentNode.svg"
+dest_files=["res://.godot/imported/ResourceComponentNode.svg-e92d460263e03290eb2c19c0ff7aad4a.ctex"]
 
 [params]
 

@@ -92,6 +92,56 @@ func change_scene(scene_path : String, params : Dictionary = {}, target_game_sta
 	_is_loading = false
 
 
+## Like [method change_scene], but instead of replacing the whole current scene it
+## frees every child of [param container] and adds the loaded scene there. Use
+## this for a persistent "shell" scene (menus, pause UI) that swaps levels in
+## and out of a root node. Can be [code]await[/code]ed.
+func change_scene_in(container : Node, scene_path : String, params : Dictionary = {}, target_game_state = null) -> void:
+	if _is_loading:
+		push_warning("SceneManager: change_scene_in called while already loading; ignoring.")
+		return
+	if container == null:
+		push_error("SceneManager: change_scene_in needs a valid container.")
+		return
+
+	_is_loading = true
+	_transition_params = params
+	scene_load_started.emit(scene_path)
+	if debug: print("SceneManager: loading '%s' into '%s'" % [scene_path, container.name])
+
+	await _fade_out()
+
+	var loaded_scene := await _load_async(scene_path)
+	if loaded_scene == null:
+		_is_loading = false
+		await _fade_in()
+		return
+
+	_free_children(container)
+	container.add_child(loaded_scene.instantiate())
+
+	await _hide_loading_screen()
+	await _fade_in()
+
+	if target_game_state != null:
+		_apply_target_game_state(target_game_state)
+
+	if debug: print("SceneManager: '%s' ready in '%s'" % [scene_path, container.name])
+	scene_load_completed.emit(scene_path)
+	_is_loading = false
+
+
+## Fades to [member fade_color]. Pair with [method fade_in] to hide custom
+## transitions (e.g. unloading a level and showing a menu). Can be [code]await[/code]ed.
+func fade_out() -> void:
+	await _fade_out()
+
+
+## Fades back in from [member fade_color]. Can be [code]await[/code]ed.
+func fade_in() -> void:
+	await _fade_in()
+
+
 ## Returns and clears the params dictionary passed to the [method change_scene] call
 ## that loaded the current scene. Call once from the new scene's [code]_ready()[/code].
 func take_params() -> Dictionary:
@@ -108,6 +158,12 @@ func is_loading() -> bool:
 # Private Methods #
 #-----------------#
 
+func _free_children(container : Node) -> void:
+	for child in container.get_children():
+		container.remove_child(child)
+		child.queue_free()
+
+
 func _build_fade_rect() -> void:
 	_fade_rect = ColorRect.new()
 	_fade_rect.color = fade_color
@@ -119,12 +175,16 @@ func _build_fade_rect() -> void:
 
 
 func _fade_out() -> void:
+	if is_equal_approx(_fade_rect.modulate.a, 1.0):
+		return
 	var tween := create_tween()
 	tween.tween_property(_fade_rect, "modulate:a", 1.0, fade_duration)
 	await tween.finished
 
 
 func _fade_in() -> void:
+	if is_zero_approx(_fade_rect.modulate.a):
+		return
 	var tween := create_tween()
 	tween.tween_property(_fade_rect, "modulate:a", 0.0, fade_duration)
 	await tween.finished

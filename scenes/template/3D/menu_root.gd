@@ -3,6 +3,10 @@ extends Control
 ## (Main, Settings, Credits, etc.) under [member menu_container], with a
 ## navigation stack for back buttons and [code]ui_cancel[/code] support.
 
+## Emitted when Play is pressed. If nothing is connected, the menu falls back to
+## replacing the whole scene via [code]SceneManager.change_scene()[/code].
+signal play_requested(scene_path : String)
+
 @export_category("References")
 @export var menu_container : Container
 @export var initial_menu_name : StringName = &"MainContainer"
@@ -62,6 +66,16 @@ func show_menu(menu_name : StringName) -> void:
 	if debug: print("MainMenu: showing '%s' (stack depth %d)" % [menu_name, _menu_stack.size()])
 
 
+## Clears the navigation stack and shows [member initial_menu_name] again, e.g.
+## when this menu is re-opened.
+func reset_to_initial() -> void:
+	if _current_menu != null:
+		_current_menu.visible = false
+	_current_menu = null
+	_menu_stack.clear()
+	show_menu(initial_menu_name)
+
+
 ## Pops the navigation stack and shows the previous menu. No-ops if there's
 ## nowhere to go back to.
 func go_back() -> void:
@@ -113,6 +127,10 @@ func _connect_buttons_recursive(node : Node) -> void:
 
 
 func _focus_first_button(menu : Container) -> void:
+	# A hidden menu (e.g. the pause menu at startup) must not steal focus from
+	# the menu the player is actually looking at.
+	if not is_visible_in_tree():
+		return
 	for child in menu.get_children():
 		if child is Button:
 			child.grab_focus()
@@ -141,7 +159,10 @@ func _on_button_pressed(button_name : String) -> void:
 
 
 func _play_button() -> void:
-	SceneManager.change_scene(play_scene_path, {}, GamestateManager.GameState.PLAYING)
+	if play_requested.get_connections().is_empty():
+		SceneManager.change_scene(play_scene_path, {}, GamestateManager.GameState.PLAYING)
+	else:
+		play_requested.emit(play_scene_path)
 
 
 func _quit_button() -> void:

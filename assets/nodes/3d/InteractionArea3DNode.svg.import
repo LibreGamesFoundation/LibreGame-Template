@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bd2ol8ols5ix3"
-path="res://.godot/imported/StateNode.svg-48ce464391fafeb1dbbf32b3fe796a06.ctex"
+uid="uid://c4gbibf54cb5"
+path="res://.godot/imported/InteractionArea3DNode.svg-dfb6c957412dbd9ed30ca69da613d41f.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/components/StateNode.svg"
-dest_files=["res://.godot/imported/StateNode.svg-48ce464391fafeb1dbbf32b3fe796a06.ctex"]
+source_file="res://assets/nodes/3d/InteractionArea3DNode.svg"
+dest_files=["res://.godot/imported/InteractionArea3DNode.svg-dfb6c957412dbd9ed30ca69da613d41f.ctex"]
 
 [params]
 

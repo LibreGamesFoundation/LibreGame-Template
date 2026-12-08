@@ -1,4 +1,4 @@
-@icon("res://assets/components/StateMachineNode.svg")
+@icon("res://assets/nodes/StateMachineNode.svg")
 class_name StateMachine
 extends NodeExt
 ## Manages [State] nodes and the transitions between them.

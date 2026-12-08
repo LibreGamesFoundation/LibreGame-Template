@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://57pb7pn0qor6" path="res://scenes/template/3D/menu_root.gd" id="2_rnke2"]
 [ext_resource type="Theme" path="res://scenes/user_interface/ui_theme.tres" id="2_rs2bc"]
 [ext_resource type="PackedScene" uid="uid://rc1k3pa7d71h" path="res://scenes/user_interface/settings/settings_container.tscn" id="4_j11la"]
+[ext_resource type="Script" uid="uid://fc0mt1t7uob8" path="res://scenes/template/3D/pause_root.gd" id="5_pause"]
 
 [node name="Main3D" type="Node" unique_id=449132892]
 script = ExtResource("1_nafyr")
@@ -142,15 +143,96 @@ text = "Back"
 [node name="PauseLayer" type="CanvasLayer" parent="." unique_id=1341281792]
 process_mode = 2
 
-[node name="PauseRoot" type="Control" parent="PauseLayer" unique_id=577865216]
+[node name="PauseRoot" type="Control" parent="PauseLayer" unique_id=577865216 node_paths=PackedStringArray("menu_container")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_rs2bc")
+script = ExtResource("5_pause")
+menu_container = NodePath("MarginContainer/PanelContainer/MarginContainer")
+initial_menu_name = &"PauseContainer"
+
+[node name="Dim" type="ColorRect" parent="PauseLayer/PauseRoot" unique_id=577865217]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5)
+
+[node name="MarginContainer" type="MarginContainer" parent="PauseLayer/PauseRoot" unique_id=577865218]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 64
+
+[node name="PanelContainer" type="PanelContainer" parent="PauseLayer/PauseRoot/MarginContainer" unique_id=577865219]
+custom_minimum_size = Vector2(1120, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="PauseLayer/PauseRoot/MarginContainer/PanelContainer" unique_id=577865220]
+layout_mode = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 40
+
+[node name="PauseContainer" type="VBoxContainer" parent="PauseLayer/PauseRoot/MarginContainer/PanelContainer/MarginContainer" unique_id=577865221]
+layout_mode = 2
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="PauseLayer/PauseRoot/MarginContainer/PanelContainer/MarginContainer/PauseContainer" unique_id=577865222]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "LibreGame"
+horizontal_alignment = 1
+
+[node name="MenuLabel" type="Label" parent="PauseLayer/PauseRoot/MarginContainer/PanelContainer/MarginContainer/PauseContainer" unique_id=577865223]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="PauseLayer/PauseRoot/MarginContainer/PanelContainer/MarginContainer/PauseContainer" unique_id=577865224]
+layout_mode = 2
+
+[node name="ResumeButton" type="Button" parent="PauseLayer/PauseRoot/MarginContainer/PanelContainer/MarginContainer/PauseContainer" unique_id=577865225]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+text = "Resume"
+
+[node name="SettingsButton" type="Button" parent="PauseLayer/PauseRoot/MarginContainer/PanelContainer/MarginContainer/PauseContainer" unique_id=577865226]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+text = "Settings"
+
+[node name="MainMenuButton" type="Button" parent="PauseLayer/PauseRoot/MarginContainer/PanelContainer/MarginContainer/PauseContainer" unique_id=577865227]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+text = "Main Menu"
+
+[node name="QuitButton" type="Button" parent="PauseLayer/PauseRoot/MarginContainer/PanelContainer/MarginContainer/PauseContainer" unique_id=577865228]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+text = "Quit"
+
+[node name="SettingsContainer" parent="PauseLayer/PauseRoot/MarginContainer/PanelContainer/MarginContainer" unique_id=577865229 instance=ExtResource("4_j11la")]
+visible = false
+layout_mode = 2
 
 [node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=1352244518]
 

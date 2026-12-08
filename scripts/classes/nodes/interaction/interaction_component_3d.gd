@@ -1,4 +1,4 @@
-@icon("res://assets/components/InteractionComponent3DNode.svg")
+@icon("res://assets/nodes/3d/InteractionComponent3DNode.svg")
 class_name InteractionComponent3D
 extends Node3DExt
 ## Detects and interacts with nearby [InteractionArea3D]s via a [ShapeCast3D].
