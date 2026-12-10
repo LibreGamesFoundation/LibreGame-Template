@@ -24,9 +24,6 @@ signal vibration_finished()
 ## Base controller sensitivity. The player's setting from [code]SettingsManager[/code]
 ## is applied as a multiplier on top of this.
 @export var joy_sensitivity : float = 0.05
-## Minimum stick displacement (0.0 to 1.0) required before joypad input registers,
-## to avoid drift from imprecise sticks.
-@export_range(0.0, 1.0, 0.01) var joy_deadzone : float = 0.2
 
 @export_category("Look Settings")
 ## Inverts horizontal look input for both mouse and joypad.
@@ -60,7 +57,8 @@ func _process(_delta : float) -> void:
 
 	var joy_x := Input.get_axis("joy_look_right", "joy_look_left")
 	var joy_y := Input.get_axis("joy_look_up", "joy_look_down")
-	var joy_vector := _apply_deadzone(Vector2(joy_x, joy_y), joy_deadzone)
+	# Deadzone comes from the player's setting in SettingsManager.
+	var joy_vector := _apply_deadzone(Vector2(joy_x, joy_y), SettingsManager.get_joy_deadzone())
 
 	_joy_input = joy_vector * joy_sensitivity * SettingsManager.get_joy_sensitivity() * _get_invert_multiplier()
 
@@ -107,8 +105,11 @@ func toggle_mouse_capture() -> void:
 
 
 ## Plays controller vibration on [member vibration_device]. Any parameter left at -1.0
-## falls back to the corresponding exported default.
+## falls back to the corresponding exported default. Does nothing if the player
+## turned vibration off in the settings.
 func play_controller_vibration(weak_magnitude : float = -1.0, strong_magnitude : float = -1.0, duration : float = -1.0) -> void:
+	if not SettingsManager.get_vibration_enabled():
+		return
 	var weak := vibration_weak_magnitude if weak_magnitude < 0.0 else weak_magnitude
 	var strong := vibration_strong_magnitude if strong_magnitude < 0.0 else strong_magnitude
 	var length := vibration_duration if duration < 0.0 else duration

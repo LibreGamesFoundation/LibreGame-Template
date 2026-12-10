@@ -26,6 +26,7 @@ GamestateManager="*uid://dr0s123entkpd"
 SceneManager="*uid://srhvh17non16"
 SaveManager="*uid://dp0avuypvy0ac"
 SettingsManager="*uid://cvha6ev78285"
+Ref="*uid://cdprgctf3057u"
 
 [display]
 
@@ -38,7 +39,8 @@ window/stretch/aspect="expand"
 
 folder_colors={
 "res://assets/dev_assets/": "orange",
-"res://assets/nodes/": "orange"
+"res://assets/nodes/": "orange",
+"res://script_templates/": "orange"
 }
 
 [gui]

@@ -1,4 +1,4 @@
-@icon("res://assets/components/Level3DNode.svg")
+@icon("res://assets/nodes/3d/Level3DNode.svg")
 class_name Level3D
 extends Node3DExt
 
@@ -8,7 +8,7 @@ extends Node3DExt
 # In the new scene's _ready()
 func _ready() -> void:
 	pass
-	_init_player()
+	#_init_player()
 
 
 #----------------#
@@ -27,6 +27,6 @@ func get_player_spawn_position() -> Vector3:
 #-----------------#
 
 func _init_player() -> void:
-	var player : PlayerCharacter3D = player_scene.instantiate()
+	var player : PlayerBody3D = player_scene.instantiate()
 	add_child(player)
 	player.global_position = get_player_spawn_position()

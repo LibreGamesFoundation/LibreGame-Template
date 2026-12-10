@@ -1,8 +1,5 @@
-class_name PlayerCharacter3D
-extends CharacterBody3D
-
-@export var debug : bool
-@export var health_component : ResourceNode
+class_name PlayerBody3D
+extends EntityBody3D
 
 var _input_dir : Vector2 = Vector2.ZERO
 var _movement_velocity : Vector3 = Vector3.ZERO

@@ -1,4 +1,4 @@
-extends Control
+extends UIRoot
 ## Main menu controller. Manages switching between sibling menu Containers
 ## (Main, Settings, Credits, etc.) under [member menu_container], with a
 ## navigation stack for back buttons and [code]ui_cancel[/code] support.
@@ -13,9 +13,6 @@ signal play_requested(scene_path : String)
 
 @export_category("Scene Targets")
 @export var play_scene_path : String = "res://scenes/template/3D/world_3d.tscn"
-
-@export_category("Debug")
-@export var debug : bool = false
 
 var _menus : Dictionary = {}
 var _menu_stack : Array[Container] = []

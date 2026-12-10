@@ -1,21 +1,27 @@
 [gd_scene format=3 uid="uid://cog2rtg4qdbd4"]
 
-[ext_resource type="Script" uid="uid://buwg0njnhuk42" path="res://scenes/template/3D/main_3d.gd" id="1_nafyr"]
-[ext_resource type="Script" uid="uid://57pb7pn0qor6" path="res://scenes/template/3D/menu_root.gd" id="2_rnke2"]
-[ext_resource type="Theme" path="res://scenes/user_interface/ui_theme.tres" id="2_rs2bc"]
-[ext_resource type="PackedScene" uid="uid://rc1k3pa7d71h" path="res://scenes/user_interface/settings/settings_container.tscn" id="4_j11la"]
-[ext_resource type="Script" uid="uid://fc0mt1t7uob8" path="res://scenes/template/3D/pause_root.gd" id="5_pause"]
+[ext_resource type="Script" uid="uid://buwg0njnhuk42" path="res://scenes/main/main.gd" id="1_1rhdn"]
+[ext_resource type="Theme" path="res://scenes/user_interface/ui_theme.tres" id="2_sjxhf"]
+[ext_resource type="Script" uid="uid://57pb7pn0qor6" path="res://scenes/template/3D/menu_root.gd" id="3_ko0rf"]
+[ext_resource type="PackedScene" uid="uid://rc1k3pa7d71h" path="res://scenes/user_interface/settings/settings_container.tscn" id="4_ostsq"]
+[ext_resource type="Script" uid="uid://fc0mt1t7uob8" path="res://scenes/template/3D/pause_root.gd" id="5_3km4f"]
+[ext_resource type="Script" uid="uid://gksu1iglp57x" path="res://scripts/classes/nodes/base/ui_root.gd" id="6_qkm1d"]
+[ext_resource type="PackedScene" path="res://scenes/user_interface/subtitles/subtitle_display.tscn" id="7_subs"]
 
-[node name="Main3D" type="Node" unique_id=449132892]
-script = ExtResource("1_nafyr")
+[node name="Main" type="Node" unique_id=449132892]
+script = ExtResource("1_1rhdn")
 
-[node name="World" type="Node3D" parent="." unique_id=1890799380]
+[node name="World2D" type="Node2D" parent="." unique_id=1978175673]
 
-[node name="LevelRoot" type="Node3D" parent="World" unique_id=1194100623]
-unique_name_in_owner = true
+[node name="LevelRoot" type="Node2D" parent="World2D" unique_id=1574320988]
 
-[node name="EntityRoot" type="Node3D" parent="World" unique_id=1786331250]
-unique_name_in_owner = true
+[node name="EntityRoot" type="Node2D" parent="World2D" unique_id=1873710781]
+
+[node name="World3D" type="Node3D" parent="." unique_id=1890799380]
+
+[node name="LevelRoot" type="Node3D" parent="World3D" unique_id=1194100623]
+
+[node name="EntityRoot" type="Node3D" parent="World3D" unique_id=1786331250]
 
 [node name="MenuLayer" type="CanvasLayer" parent="." unique_id=1742686882]
 
@@ -28,8 +34,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme = ExtResource("2_rs2bc")
-script = ExtResource("2_rnke2")
+theme = ExtResource("2_sjxhf")
+script = ExtResource("3_ko0rf")
 menu_container = NodePath("MarginContainer/PanelContainer/MarginContainer")
 
 [node name="MarginContainer" type="MarginContainer" parent="MenuLayer/MenuRoot" unique_id=35740246]
@@ -98,7 +104,7 @@ custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 text = "Quit"
 
-[node name="SettingsContainer" parent="MenuLayer/MenuRoot/MarginContainer/PanelContainer/MarginContainer" unique_id=845916395 instance=ExtResource("4_j11la")]
+[node name="SettingsContainer" parent="MenuLayer/MenuRoot/MarginContainer/PanelContainer/MarginContainer" unique_id=845916395 instance=ExtResource("4_ostsq")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -140,6 +146,10 @@ custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 text = "Back"
 
+[node name="SubtitleLayer" type="CanvasLayer" parent="." unique_id=1341281700]
+
+[node name="SubtitleDisplay" parent="SubtitleLayer" unique_id=1341281701 instance=ExtResource("7_subs")]
+
 [node name="PauseLayer" type="CanvasLayer" parent="." unique_id=1341281792]
 process_mode = 2
 
@@ -152,8 +162,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_rs2bc")
-script = ExtResource("5_pause")
+theme = ExtResource("2_sjxhf")
+script = ExtResource("5_3km4f")
 menu_container = NodePath("MarginContainer/PanelContainer/MarginContainer")
 initial_menu_name = &"PauseContainer"
 
@@ -230,13 +240,13 @@ custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 text = "Quit"
 
-[node name="SettingsContainer" parent="PauseLayer/PauseRoot/MarginContainer/PanelContainer/MarginContainer" unique_id=577865229 instance=ExtResource("4_j11la")]
+[node name="SettingsContainer" parent="PauseLayer/PauseRoot/MarginContainer/PanelContainer/MarginContainer" unique_id=577865229 instance=ExtResource("4_ostsq")]
 visible = false
 layout_mode = 2
 
 [node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=1352244518]
 
-[node name="TransitionRoot" type="Control" parent="TransitionLayer" unique_id=318783705]
+[node name="TransitionRoot" type="Control" parent="TransitionLayer" unique_id=491335009]
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 15
@@ -245,10 +255,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("6_qkm1d")
+metadata/_custom_type_script = "uid://gksu1iglp57x"
 
 [node name="DebugLayer" type="CanvasLayer" parent="." unique_id=1688153910]
 
-[node name="DebugRoot" type="Control" parent="DebugLayer" unique_id=1618606612]
+[node name="DebugRoot" type="Control" parent="DebugLayer" unique_id=945285912]
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 15
@@ -257,3 +269,5 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("6_qkm1d")
+metadata/_custom_type_script = "uid://gksu1iglp57x"

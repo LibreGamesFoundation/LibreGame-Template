@@ -10,18 +10,23 @@
 [ext_resource type="Script" uid="uid://dimuwu5wc4abh" path="res://scenes/template/player3d/states/movement/jump_movement_state.gd" id="8_47irt"]
 [ext_resource type="Script" uid="uid://fu4gysih4oyj" path="res://scenes/template/player3d/states/movement/fall_movement_state.gd" id="9_32kw7"]
 [ext_resource type="Script" uid="uid://cm2r1ghoo48hf" path="res://scripts/classes/nodes/resource_component.gd" id="10_wjedk"]
+[ext_resource type="Script" uid="uid://c85hskevr1j6i" path="res://scripts/classes/nodes/ui/crosshair.gd" id="12_32kw7"]
 [ext_resource type="Script" uid="uid://cykhbmvex4fcs" path="res://scripts/classes/nodes/interaction/interaction_component_3d.gd" id="12_47irt"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_cefnb"]
+radius = 0.3
 radial_segments = 8
 rings = 4
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cefnb"]
+radius = 0.3
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_cefnb"]
 
-[node name="Player3D" type="CharacterBody3D" unique_id=968539437]
+[node name="Player3D" type="CharacterBody3D" unique_id=968539437 node_paths=PackedStringArray("health_resource", "stamina_resource")]
 script = ExtResource("1_u0osa")
+health_resource = NodePath("HealthNode")
+stamina_resource = NodePath("StaminaNode")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=478629975]
 mesh = SubResource("CapsuleMesh_cefnb")
@@ -29,7 +34,7 @@ mesh = SubResource("CapsuleMesh_cefnb")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1562534462]
 shape = SubResource("CapsuleShape3D_cefnb")
 
-[node name="AnalogCaptureComponent" type="Node" parent="." unique_id=1907048043]
+[node name="AnalogCapture" type="Node" parent="." unique_id=1907048043]
 script = ExtResource("2_8nhux")
 metadata/_custom_type_script = "uid://cjn8mvf5md8t7"
 
@@ -37,14 +42,14 @@ metadata/_custom_type_script = "uid://cjn8mvf5md8t7"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 script = ExtResource("4_126mq")
 player_controller = NodePath("..")
-analog_component = NodePath("../AnalogCaptureComponent")
+analog_component = NodePath("../AnalogCapture")
 metadata/_custom_type_script = "uid://bmegjucmuk5ya"
 
 [node name="Camera3D" type="Camera3D" parent="CameraController3D" unique_id=284531725]
 
 [node name="MovementStateMachine" type="Node" parent="." unique_id=894410029 node_paths=PackedStringArray("stamina_component", "current_state")]
 script = ExtResource("4_13358")
-stamina_component = NodePath("../StaminaComponent")
+stamina_component = NodePath("../StaminaNode")
 current_state = NodePath("IdleMovementState")
 metadata/_custom_type_script = "uid://w1vnci1wganu"
 
@@ -72,7 +77,12 @@ script = ExtResource("9_32kw7")
 speed = 7.0
 metadata/_custom_type_script = "uid://cuuk53h7ib6of"
 
-[node name="StaminaComponent" type="Node" parent="." unique_id=364696623]
+[node name="HealthNode" type="Node" parent="." unique_id=576282177]
+script = ExtResource("10_wjedk")
+resource_name = "Health"
+metadata/_custom_type_script = "uid://cm2r1ghoo48hf"
+
+[node name="StaminaNode" type="Node" parent="." unique_id=364696623]
 script = ExtResource("10_wjedk")
 resource_name = "Stamina"
 regen_enabled = true
@@ -90,3 +100,28 @@ metadata/_custom_type_script = "uid://cykhbmvex4fcs"
 shape = SubResource("SphereShape3D_cefnb")
 target_position = Vector3(0, 0.5, -1)
 collide_with_areas = true
+
+[node name="HUD" type="Control" parent="." unique_id=1219420926]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CrosshairComponent" type="CenterContainer" parent="HUD" unique_id=1514530227]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("12_32kw7")
+dot_radius = 4.0
+outline_enabled = true
+outline_radius = 1.0
+metadata/_custom_type_script = "uid://c85hskevr1j6i"

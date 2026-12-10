@@ -11,8 +11,11 @@ signal tilt_limit_reached(at_upper_limit : bool)
 signal footstep()
 
 @export_category("References")
-@export var player_controller : PlayerCharacter3D
+@export var player_controller : PlayerBody3D
 @export var analog_component : AnalogCaptureNode
+## Camera whose FOV follows the player's setting in [code]SettingsManager[/code].
+## If left empty, the first [Camera3D] child is used.
+@export var camera : Camera3D
 
 @export_category("Camera Settings")
 @export_group("Camera Tilt")
@@ -22,7 +25,9 @@ signal footstep()
 @export_group("Headbob")
 @export var headbob_enabled : bool = true
 ## Overall multiplier applied to all headbob values below — the fastest way to
-## tune bob strength without touching each value individually.
+## tune bob strength without touching each value individually. The player's
+## head bob setting in [code]SettingsManager[/code] is multiplied on top
+## (0 turns head bob off).
 @export_range(0.0, 1.0, 0.05) var headbob_intensity : float = 0.3
 @export_range(0.0, 0.1, 0.001) var bob_pitch : float = 0.015
 @export_range(0.0, 0.1, 0.001) var bob_roll : float = 0.008
@@ -48,14 +53,24 @@ var _base_transform_origin : Vector3
 
 func _ready() -> void:
 	_base_transform_origin = transform.origin
+	if camera == null:
+		for child in get_children():
+			if child is Camera3D:
+				camera = child
+				break
+	SettingsManager.camera_settings_changed.connect(_apply_camera_settings)
+	_apply_camera_settings()
 
 
 func _process(delta : float) -> void:
 	var input := analog_component.consume_input()
 	update_camera_rotation(input)
 
-	if headbob_enabled:
+	if headbob_enabled and _get_headbob_scale() > 0.0:
 		_update_headbob(delta)
+	else:
+		_bob_offset = Vector3.ZERO
+		_bob_rotation = Vector3.ZERO
 
 	if held_item_sway_enabled:
 		_update_held_item_sway(input, delta)
@@ -104,14 +119,25 @@ func _update_headbob(delta : float) -> void:
 	var previous_step_timer := _step_timer
 	_step_timer += delta * bob_frequency
 
-	_bob_offset.y = sin(_step_timer) * bob_up * headbob_intensity
-	_bob_rotation.x = sin(_step_timer * 2.0) * bob_pitch * headbob_intensity
-	_bob_rotation.z = cos(_step_timer) * bob_roll * headbob_intensity
+	var intensity : float = _get_headbob_scale()
+	_bob_offset.y = sin(_step_timer) * bob_up * intensity
+	_bob_rotation.x = sin(_step_timer * 2.0) * bob_pitch * intensity
+	_bob_rotation.z = cos(_step_timer) * bob_roll * intensity
 
 	# Emit a footstep once per half-cycle (each foot's contact point).
 	if int(_step_timer / PI) != int(previous_step_timer / PI):
 		if debug: print("%s: footstep" % name)
 		footstep.emit()
+
+
+func _apply_camera_settings() -> void:
+	if camera != null:
+		camera.fov = SettingsManager.get_fov()
+
+
+## Editor-tuned intensity times the player's head bob setting.
+func _get_headbob_scale() -> float:
+	return headbob_intensity * SettingsManager.get_headbob_strength()
 
 
 func _update_held_item_sway(input : Vector2, delta : float) -> void:
