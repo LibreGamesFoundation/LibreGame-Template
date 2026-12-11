@@ -40,6 +40,16 @@ func _ready() -> void:
 	area_entered.connect(_on_area_entered)
 
 
+## With a [member hit_interval], keep hitting hurtboxes that stay inside
+## (damage-over-time zones, lava, fire). The cooldown check lives in _try_hit.
+func _physics_process(_delta : float) -> void:
+	if not active or hit_interval <= 0.0 or not monitoring:
+		return
+	for area in get_overlapping_areas():
+		if area.is_in_group("hurtbox") and area.has_method("receive_hit"):
+			_try_hit(area)
+
+
 func _on_area_entered(area : Area3D) -> void:
 	if not active:
 		return

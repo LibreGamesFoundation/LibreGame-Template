@@ -1,4 +1,4 @@
-@icon("res://assets/components/Level2DNode.svg")
+@icon("res://assets/nodes/2d/Level2DNode.svg")
 class_name Level2D
 extends Node2DExt
 

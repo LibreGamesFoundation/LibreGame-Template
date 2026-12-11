@@ -13,6 +13,8 @@ enum GameState {
 	PLAYING,
 	PAUSED,
 	CUTSCENE,
+	## The player died; the death screen is showing. Pause input is ignored.
+	GAME_OVER,
 }
 
 @export_category("State Configuration")
@@ -21,10 +23,10 @@ enum GameState {
 ## Nodes that should keep running while paused (e.g. a pause menu UI) need
 ## [member Node.process_mode] set to [constant Node.PROCESS_MODE_ALWAYS] or
 ## [constant Node.PROCESS_MODE_WHEN_PAUSED].
-@export var tree_paused_states : Array[GameState] = [GameState.PAUSED]
+@export var tree_paused_states : Array[GameState] = [GameState.PAUSED, GameState.GAME_OVER]
 ## States in which [member Input.mouse_mode] is forced to
 ## [constant Input.MOUSE_MODE_VISIBLE], e.g. so the player can click menu buttons.
-@export var mouse_visible_states : Array[GameState] = [GameState.MENU, GameState.PAUSED]
+@export var mouse_visible_states : Array[GameState] = [GameState.MENU, GameState.PAUSED, GameState.GAME_OVER]
 
 @export_category("Pause Input")
 ## If true, [param pause_action] toggles between PLAYING and PAUSED automatically.

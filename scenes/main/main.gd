@@ -5,6 +5,9 @@ extends Node
 @export var player_scene : PackedScene
 @export var is_game_3d : bool = true
 
+## Scene path of the level currently loaded, used by Respawn.
+var _current_level_path : String = ""
+
 func _ready() -> void:
 	Ref.menu_root = %MenuRoot
 	Ref.pause_root = %PauseRoot
@@ -19,6 +22,8 @@ func _ready() -> void:
 	
 	Ref.menu_root.play_requested.connect(_on_play_requested)
 	Ref.pause_root.main_menu_requested.connect(_on_main_menu_requested)
+	%GameOverScreen.respawn_requested.connect(_on_respawn_requested)
+	%GameOverScreen.main_menu_requested.connect(_on_main_menu_requested)
 	_init_level()
 	#_init_player()
 
@@ -38,10 +43,27 @@ func _on_play_requested(scene_path : String) -> void:
 		return
 	await SceneManager.fade_out()
 	Ref.menu_root.hide()
+	await _load_level(scene_path)
+
+
+## Reloads the current level from scratch (fresh player, enemies, pickups).
+## Swap this for checkpoint logic if your game needs it.
+func _on_respawn_requested() -> void:
+	if SceneManager.is_loading() or _current_level_path.is_empty():
+		return
+	await SceneManager.fade_out()
+	%GameOverScreen.hide()
+	_clear_children(Ref.entity_root_2d)
+	_clear_children(Ref.entity_root_3d)
+	await _load_level(_current_level_path)
+
+
+func _load_level(scene_path : String) -> void:
+	_current_level_path = scene_path
+	var level_root : Node = Ref.level_root_2d
 	if is_game_3d:
-		await SceneManager.change_scene_in(Ref.level_root_3d, scene_path, {}, GamestateManager.GameState.PLAYING)
-	else:
-		await SceneManager.change_scene_in(Ref.level_root_2d, scene_path, {}, GamestateManager.GameState.PLAYING)
+		level_root = Ref.level_root_3d
+	await SceneManager.change_scene_in(level_root, scene_path, {}, GamestateManager.GameState.PLAYING)
 
 
 func _on_main_menu_requested() -> void:

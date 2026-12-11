@@ -100,6 +100,12 @@ func _find_closest_interactable() -> InteractionArea3D:
 
 
 func _update_focus(detected : InteractionArea3D) -> void:
+	# A focused target that was freed (e.g. a collected pickup) is no longer
+	# a valid object; treat it as "nothing focused" so focus still clears.
+	if current_target != null and not is_instance_valid(current_target):
+		current_target = null
+		focus_changed.emit(null, null)
+
 	if detected == current_target:
 		return
 
@@ -107,10 +113,27 @@ func _update_focus(detected : InteractionArea3D) -> void:
 
 	if current_target != null:
 		current_target.on_unfocus(interactor)
+		if current_target.tree_exiting.is_connected(_on_target_exiting):
+			current_target.tree_exiting.disconnect(_on_target_exiting)
 
 	if detected != null:
 		detected.on_focus(interactor)
+		# Clear focus the moment the target leaves the tree, not a frame later.
+		# Only the current target is ever connected.
+		detected.tree_exiting.connect(_on_target_exiting)
 
 	if debug: print("%s: focus %s -> %s" % [name, current_target.name if current_target else "none", detected.name if detected else "none"])
-	focus_changed.emit(current_target, detected)
+	# Update before emitting so listeners reading current_target see the new value.
+	var previous : InteractionArea3D = current_target
 	current_target = detected
+	focus_changed.emit(previous, detected)
+
+
+func _on_target_exiting() -> void:
+	var exiting : InteractionArea3D = current_target
+	if exiting == null:
+		return
+	exiting.tree_exiting.disconnect(_on_target_exiting)
+	if debug: print("%s: focused target %s left the tree" % [name, exiting.name])
+	current_target = null
+	focus_changed.emit(exiting, null)

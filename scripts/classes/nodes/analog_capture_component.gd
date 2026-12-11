@@ -17,7 +17,7 @@ signal vibration_finished()
 ## is applied as a multiplier on top of this.
 @export var mouse_sensitivity : float = 0.005
 @export var mouse_sensitivity_divisor : float = 5.0
-@export var mouse_visible_states : Array[GamestateManager.GameState] = [GamestateManager.GameState.MENU, GamestateManager.GameState.PAUSED]
+@export var mouse_visible_states : Array[GamestateManager.GameState] = [GamestateManager.GameState.MENU, GamestateManager.GameState.PAUSED, GamestateManager.GameState.GAME_OVER]
 @export var mouse_capture_states : Array[GamestateManager.GameState] = [GamestateManager.GameState.PLAYING]
 
 @export_category("Joypad Capture Settings")

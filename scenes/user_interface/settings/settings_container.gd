@@ -519,45 +519,7 @@ func _display_name_for_events(events : Array[InputEvent]) -> String:
 
 
 func _event_to_text(event : InputEvent) -> String:
-	if event is InputEventKey:
-		var physical : Key = event.physical_keycode if event.physical_keycode != KEY_NONE else event.keycode
-		# Show the key as labelled on the player's layout (e.g. Z on AZERTY for
-		# the physical W position). The headless display server can't map layouts.
-		var keycode : Key = KEY_NONE
-		if DisplayServer.get_name() != "headless":
-			keycode = DisplayServer.keyboard_get_keycode_from_physical(physical)
-		return OS.get_keycode_string(keycode if keycode != KEY_NONE else physical)
-	if event is InputEventMouseButton:
-		match event.button_index:
-			MOUSE_BUTTON_LEFT: return "Left Mouse"
-			MOUSE_BUTTON_RIGHT: return "Right Mouse"
-			MOUSE_BUTTON_MIDDLE: return "Middle Mouse"
-			MOUSE_BUTTON_WHEEL_UP: return "Wheel Up"
-			MOUSE_BUTTON_WHEEL_DOWN: return "Wheel Down"
-			MOUSE_BUTTON_XBUTTON1: return "Mouse 4"
-			MOUSE_BUTTON_XBUTTON2: return "Mouse 5"
-		return "Mouse %d" % event.button_index
-	if event is InputEventJoypadButton:
-		const BUTTON_NAMES = {
-			JOY_BUTTON_A: "A / Cross", JOY_BUTTON_B: "B / Circle", JOY_BUTTON_X: "X / Square",
-			JOY_BUTTON_Y: "Y / Triangle", JOY_BUTTON_BACK: "Back", JOY_BUTTON_GUIDE: "Guide",
-			JOY_BUTTON_START: "Start", JOY_BUTTON_LEFT_STICK: "L3", JOY_BUTTON_RIGHT_STICK: "R3",
-			JOY_BUTTON_LEFT_SHOULDER: "LB / L1", JOY_BUTTON_RIGHT_SHOULDER: "RB / R1",
-			JOY_BUTTON_DPAD_UP: "D-Pad Up", JOY_BUTTON_DPAD_DOWN: "D-Pad Down",
-			JOY_BUTTON_DPAD_LEFT: "D-Pad Left", JOY_BUTTON_DPAD_RIGHT: "D-Pad Right",
-		}
-		return BUTTON_NAMES.get(event.button_index, "Button %d" % event.button_index)
-	if event is InputEventJoypadMotion:
-		var positive : bool = event.axis_value > 0.0
-		match event.axis:
-			JOY_AXIS_LEFT_X: return "Left Stick " + ("Right" if positive else "Left")
-			JOY_AXIS_LEFT_Y: return "Left Stick " + ("Down" if positive else "Up")
-			JOY_AXIS_RIGHT_X: return "Right Stick " + ("Right" if positive else "Left")
-			JOY_AXIS_RIGHT_Y: return "Right Stick " + ("Down" if positive else "Up")
-			JOY_AXIS_TRIGGER_LEFT: return "LT / L2"
-			JOY_AXIS_TRIGGER_RIGHT: return "RT / R2"
-		return "Axis %d %s" % [event.axis, "+" if positive else "-"]
-	return event.as_text()
+	return InputPrompt.event_to_text(event)
 
 
 func _action_display_name(action : StringName) -> String:

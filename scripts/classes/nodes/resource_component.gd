@@ -80,8 +80,10 @@ func set_current_resource_quantity(new_quantity : float) -> void:
 			regeneration_finished.emit()
 
 	if debug: print("%s: %s changed from %.2f to %.2f" % [name, resource_name, current_resource_quantity, new_quantity])
-	current_resource_quantity_changed.emit(current_resource_quantity, new_quantity)
+	# Assign before emitting so listeners reading current_resource_quantity see the new value.
+	var old_quantity : float = current_resource_quantity
 	current_resource_quantity = new_quantity
+	current_resource_quantity_changed.emit(old_quantity, new_quantity)
 
 	if is_equal_approx(current_resource_quantity, max_resource_quantity):
 		if debug: print("%s: %s reached max" % [name, resource_name])
@@ -97,8 +99,9 @@ func set_max_resource_quantity(new_quantity : float) -> void:
 		return
 
 	if debug: print("%s: max %s changed from %.2f to %.2f" % [name, resource_name, max_resource_quantity, new_quantity])
-	max_resource_quantity_changed.emit(max_resource_quantity, new_quantity)
+	var old_max : float = max_resource_quantity
 	max_resource_quantity = new_quantity
+	max_resource_quantity_changed.emit(old_max, new_quantity)
 
 	if current_resource_quantity > max_resource_quantity:
 		set_current_resource_quantity(max_resource_quantity)

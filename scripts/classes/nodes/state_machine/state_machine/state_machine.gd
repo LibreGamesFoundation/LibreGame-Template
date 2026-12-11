@@ -43,11 +43,15 @@ func _ready() -> void:
 
 
 func _process(delta : float) -> void:
-	current_state._update(delta)
+	# No states yet (e.g. a machine still being built): do nothing instead of
+	# erroring every frame. _ready() already reported the problem once.
+	if current_state != null:
+		current_state._update(delta)
 
 
 func _physics_process(delta : float) -> void:
-	current_state._physics_update(delta)
+	if current_state != null:
+		current_state._physics_update(delta)
 
 #----------------#
 # Public Methods #

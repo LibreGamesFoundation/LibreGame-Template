@@ -99,8 +99,8 @@ var audio_buses : Array[StringName]:
 
 @export_category("Control Settings")
 ## Action name prefixes excluded from [method get_remappable_actions]
-## (built-in UI actions by default).
-@export var excluded_action_prefixes : Array[String] = ["ui_"]
+## (built-in UI actions and developer-only debug actions by default).
+@export var excluded_action_prefixes : Array[String] = ["ui_", "debug_"]
 ## Default look sensitivity multipliers. Applied on top of the base sensitivity
 ## configured on each [AnalogCaptureNode], so 1.0 means "as tuned in the editor".
 @export_range(0.1, 5.0, 0.05) var default_mouse_sensitivity : float = 1.0

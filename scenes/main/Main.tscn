@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://fc0mt1t7uob8" path="res://scenes/template/3D/pause_root.gd" id="5_3km4f"]
 [ext_resource type="Script" uid="uid://gksu1iglp57x" path="res://scripts/classes/nodes/base/ui_root.gd" id="6_qkm1d"]
 [ext_resource type="PackedScene" path="res://scenes/user_interface/subtitles/subtitle_display.tscn" id="7_subs"]
+[ext_resource type="PackedScene" path="res://scenes/user_interface/debug/debug_overlay.tscn" id="8_debug"]
+[ext_resource type="PackedScene" path="res://scenes/user_interface/game_over/game_over_screen.tscn" id="9_gameover"]
 
 [node name="Main" type="Node" unique_id=449132892]
 script = ExtResource("1_1rhdn")
@@ -37,6 +39,7 @@ mouse_filter = 2
 theme = ExtResource("2_sjxhf")
 script = ExtResource("3_ko0rf")
 menu_container = NodePath("MarginContainer/PanelContainer/MarginContainer")
+play_scene_path = "res://scenes/levels/test_facility/test_facility.tscn"
 
 [node name="MarginContainer" type="MarginContainer" parent="MenuLayer/MenuRoot" unique_id=35740246]
 layout_mode = 1
@@ -244,6 +247,12 @@ text = "Quit"
 visible = false
 layout_mode = 2
 
+[node name="GameOverLayer" type="CanvasLayer" parent="." unique_id=1352244600]
+process_mode = 3
+
+[node name="GameOverScreen" parent="GameOverLayer" unique_id=1352244601 instance=ExtResource("9_gameover")]
+unique_name_in_owner = true
+
 [node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=1352244518]
 
 [node name="TransitionRoot" type="Control" parent="TransitionLayer" unique_id=491335009]
@@ -259,6 +268,7 @@ script = ExtResource("6_qkm1d")
 metadata/_custom_type_script = "uid://gksu1iglp57x"
 
 [node name="DebugLayer" type="CanvasLayer" parent="." unique_id=1688153910]
+layer = 200
 
 [node name="DebugRoot" type="Control" parent="DebugLayer" unique_id=945285912]
 unique_name_in_owner = true
@@ -271,3 +281,6 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("6_qkm1d")
 metadata/_custom_type_script = "uid://gksu1iglp57x"
+
+[node name="DebugOverlay" parent="DebugLayer/DebugRoot" unique_id=945285913 instance=ExtResource("8_debug")]
+layout_mode = 0
