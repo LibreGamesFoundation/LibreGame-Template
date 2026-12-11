@@ -1,30 +1,30 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://833po0ob2vrt"]
 
-[ext_resource type="Script" path="res://scenes/user_interface/settings/audio_bus_h_box.gd" id="1_audio"]
+[ext_resource type="Script" uid="uid://dhfdyk7sl2eew" path="res://scenes/user_interface/settings/audio_bus_h_box.gd" id="1_audio"]
 
-[node name="AudioBusHBox" type="HBoxContainer" node_paths=PackedStringArray("name_label", "volume_slider", "value_label")]
+[node name="AudioBusHBox" type="HBoxContainer" unique_id=808416637 node_paths=PackedStringArray("name_label", "volume_slider", "value_label")]
 size_flags_horizontal = 3
 script = ExtResource("1_audio")
 name_label = NodePath("NameLabel")
 volume_slider = NodePath("HSlider")
 value_label = NodePath("ValueLabel")
 
-[node name="NameLabel" type="Label" parent="."]
+[node name="NameLabel" type="Label" parent="." unique_id=568599719]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Bus Volume"
 text_overrun_behavior = 3
 
-[node name="HSlider" type="HSlider" parent="."]
+[node name="HSlider" type="HSlider" parent="." unique_id=2061946444]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 1.5
 size_flags_vertical = 4
+size_flags_stretch_ratio = 1.5
 max_value = 1.0
 step = 0.05
 value = 1.0
 
-[node name="ValueLabel" type="Label" parent="."]
+[node name="ValueLabel" type="Label" parent="." unique_id=2122294865]
 custom_minimum_size = Vector2(96, 0)
 layout_mode = 2
 text = "100%"

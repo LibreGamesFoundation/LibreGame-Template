@@ -15,7 +15,7 @@
 [ext_resource type="Script" uid="uid://cykhbmvex4fcs" path="res://scripts/classes/nodes/interaction/interaction_component_3d.gd" id="12_47irt"]
 [ext_resource type="PackedScene" path="res://scenes/user_interface/hud/player_hud.tscn" id="12_hud"]
 [ext_resource type="Script" uid="uid://ynfhimyu8eht" path="res://scripts/classes/nodes/boxes/hurtbox_3d.gd" id="13_hurt"]
-[ext_resource type="Script" path="res://scripts/classes/nodes/inventory_node.gd" id="14_inv"]
+[ext_resource type="Script" uid="uid://oqv7oxibvbt6" path="res://scripts/classes/nodes/inventory_node.gd" id="14_inv"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_cefnb"]
 radius = 0.3

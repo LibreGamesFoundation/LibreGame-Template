@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://5dkt3fi2jjw"]
 
-[ext_resource type="Script" path="res://scenes/user_interface/game_over/game_over_screen.gd" id="1_go"]
+[ext_resource type="Script" uid="uid://bxmo06xdrl620" path="res://scenes/user_interface/game_over/game_over_screen.gd" id="1_go"]
 [ext_resource type="Theme" path="res://scenes/user_interface/ui_theme.tres" id="2_theme"]
 
-[node name="GameOverScreen" type="Control" node_paths=PackedStringArray("respawn_button", "main_menu_button", "quit_button", "content")]
+[node name="GameOverScreen" type="Control" unique_id=2121175959 node_paths=PackedStringArray("respawn_button", "main_menu_button", "quit_button", "content")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -17,7 +17,7 @@ main_menu_button = NodePath("Center/Content/MainMenuButton")
 quit_button = NodePath("Center/Content/QuitButton")
 content = NodePath("Center/Content")
 
-[node name="Backdrop" type="ColorRect" parent="."]
+[node name="Backdrop" type="ColorRect" parent="." unique_id=263249465]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -26,7 +26,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.12, 0, 0, 0.72)
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Center" type="CenterContainer" parent="." unique_id=1360500758]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -34,12 +34,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Content" type="VBoxContainer" parent="Center"]
+[node name="Content" type="VBoxContainer" parent="Center" unique_id=537447002]
 custom_minimum_size = Vector2(640, 0)
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="TitleLabel" type="Label" parent="Center/Content"]
+[node name="TitleLabel" type="Label" parent="Center/Content" unique_id=1187034846]
 layout_mode = 2
 theme_type_variation = &"TitleLabel"
 theme_override_colors/font_color = Color(0.9, 0.2, 0.2, 1)
@@ -49,20 +49,20 @@ theme_override_font_sizes/font_size = 96
 text = "You Died"
 horizontal_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="Center/Content"]
+[node name="HSeparator" type="HSeparator" parent="Center/Content" unique_id=1868095517]
 layout_mode = 2
 
-[node name="RespawnButton" type="Button" parent="Center/Content"]
+[node name="RespawnButton" type="Button" parent="Center/Content" unique_id=377096676]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 text = "Respawn"
 
-[node name="MainMenuButton" type="Button" parent="Center/Content"]
+[node name="MainMenuButton" type="Button" parent="Center/Content" unique_id=712997759]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 text = "Main Menu"
 
-[node name="QuitButton" type="Button" parent="Center/Content"]
+[node name="QuitButton" type="Button" parent="Center/Content" unique_id=161419763]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 text = "Quit"

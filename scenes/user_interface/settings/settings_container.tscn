@@ -3,12 +3,11 @@
 [ext_resource type="Theme" path="res://scenes/user_interface/ui_theme.tres" id="1_s0t46"]
 [ext_resource type="Script" uid="uid://caovjnh8rmxk6" path="res://scenes/user_interface/settings/settings_container.gd" id="2_eq17k"]
 [ext_resource type="PackedScene" uid="uid://42kkfy3k6qdi" path="res://scenes/user_interface/settings/keybind_h_box.tscn" id="3_gfpi5"]
-[ext_resource type="PackedScene" path="res://scenes/user_interface/settings/audio_bus_h_box.tscn" id="4_audio"]
+[ext_resource type="PackedScene" uid="uid://833po0ob2vrt" path="res://scenes/user_interface/settings/audio_bus_h_box.tscn" id="4_audio"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_nav"]
 
 [node name="SettingsContainer" type="VBoxContainer" unique_id=845916395 node_paths=PackedStringArray("audio_list", "window_mode_option", "vsync_checkbox", "max_fps_spinbox", "resolution_option", "fov_slider", "fov_label", "keybind_list", "mouse_sensitivity_slider", "mouse_sensitivity_label", "joy_sensitivity_slider", "joy_sensitivity_label", "invert_x_checkbox", "invert_y_checkbox", "deadzone_slider", "deadzone_label", "vibration_checkbox", "language_row", "language_option", "ui_scale_option", "subtitles_checkbox", "subtitle_size_option", "headbob_slider", "headbob_label", "pause_on_focus_checkbox", "mute_on_focus_checkbox", "reduce_fps_on_focus_checkbox", "audio_button", "audio_control", "video_button", "video_control", "keybind_button", "keybind_control", "general_button", "general_control", "back_button", "reset_button", "reset_dialog", "conflict_dialog")]
-layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -201,8 +200,8 @@ text = "Field of View"
 [node name="HSlider" type="HSlider" parent="ScrollContainer/MarginContainer/VBoxContainer/VideoControl/FOVHBox" unique_id=1264073302]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 1.5
 size_flags_vertical = 4
+size_flags_stretch_ratio = 1.5
 min_value = 60.0
 max_value = 110.0
 value = 75.0
@@ -233,8 +232,8 @@ text = "Mouse"
 [node name="HSlider" type="HSlider" parent="ScrollContainer/MarginContainer/VBoxContainer/ControlsControl/MouseSensHBox" unique_id=889859324]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 1.5
 size_flags_vertical = 4
+size_flags_stretch_ratio = 1.5
 min_value = 0.1
 max_value = 3.0
 step = 0.05
@@ -257,8 +256,8 @@ text = "Controller"
 [node name="HSlider" type="HSlider" parent="ScrollContainer/MarginContainer/VBoxContainer/ControlsControl/JoySensHBox" unique_id=889859328]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 1.5
 size_flags_vertical = 4
+size_flags_stretch_ratio = 1.5
 min_value = 0.1
 max_value = 3.0
 step = 0.05
@@ -315,8 +314,8 @@ text = "Stick Deadzone"
 [node name="HSlider" type="HSlider" parent="ScrollContainer/MarginContainer/VBoxContainer/ControlsControl/DeadzoneHBox" unique_id=889859354]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 1.5
 size_flags_vertical = 4
+size_flags_stretch_ratio = 1.5
 min_value = 0.05
 max_value = 0.5
 step = 0.01
@@ -436,8 +435,8 @@ text = "Head Bob"
 [node name="HSlider" type="HSlider" parent="ScrollContainer/MarginContainer/VBoxContainer/GeneralControl/HeadbobHBox" unique_id=889859418]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 1.5
 size_flags_vertical = 4
+size_flags_stretch_ratio = 1.5
 max_value = 1.0
 step = 0.05
 value = 1.0

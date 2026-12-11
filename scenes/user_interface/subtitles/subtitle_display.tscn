@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bcffkrvepx11p"]
 
-[ext_resource type="Script" path="res://scenes/user_interface/subtitles/subtitle_display.gd" id="1_subs"]
+[ext_resource type="Script" uid="uid://vkudhkki81f2" path="res://scenes/user_interface/subtitles/subtitle_display.gd" id="1_subs"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_subs"]
 content_margin_left = 24.0
@@ -13,7 +13,7 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="SubtitleDisplay" type="MarginContainer" node_paths=PackedStringArray("label", "panel")]
+[node name="SubtitleDisplay" type="MarginContainer" unique_id=1098376981 node_paths=PackedStringArray("label", "panel")]
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
@@ -28,15 +28,13 @@ script = ExtResource("1_subs")
 label = NodePath("PanelContainer/Label")
 panel = NodePath("PanelContainer")
 
-[node name="PanelContainer" type="PanelContainer" parent="."]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1134223222]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_subs")
 
-[node name="Label" type="Label" parent="PanelContainer"]
-custom_minimum_size = Vector2(0, 0)
+[node name="Label" type="Label" parent="PanelContainer" unique_id=224216827]
 layout_mode = 2
 horizontal_alignment = 1
-autowrap_mode = 0

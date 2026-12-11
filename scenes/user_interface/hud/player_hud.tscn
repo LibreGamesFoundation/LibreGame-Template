@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://uljv4lkm7h7x"]
 
-[ext_resource type="Script" path="res://scenes/user_interface/hud/player_hud.gd" id="1_hud"]
-[ext_resource type="Shader" path="res://scenes/user_interface/hud/damage_vignette.gdshader" id="2_vig"]
+[ext_resource type="Script" uid="uid://dtsqqgqp73pk8" path="res://scenes/user_interface/hud/player_hud.gd" id="1_hud"]
+[ext_resource type="Shader" uid="uid://qhsitrk2duln" path="res://scenes/user_interface/hud/damage_vignette.gdshader" id="2_vig"]
 [ext_resource type="Script" uid="uid://c85hskevr1j6i" path="res://scripts/classes/nodes/ui/crosshair.gd" id="3_cross"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vig"]
@@ -9,6 +9,17 @@ shader = ExtResource("2_vig")
 shader_parameter/intensity = 0.0
 shader_parameter/tint = Color(0.75, 0, 0, 1)
 shader_parameter/reach = 0.55
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prompt"]
+content_margin_left = 16.0
+content_margin_top = 6.0
+content_margin_right = 16.0
+content_margin_bottom = 6.0
+bg_color = Color(0, 0, 0, 0.55)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
 bg_color = Color(0, 0, 0, 0.55)
@@ -22,13 +33,6 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health"]
-bg_color = Color(0.82, 0.18, 0.2, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stamina"]
 bg_color = Color(0.35, 0.78, 0.35, 1)
 corner_radius_top_left = 3
@@ -36,18 +40,14 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prompt"]
-content_margin_left = 16.0
-content_margin_top = 6.0
-content_margin_right = 16.0
-content_margin_bottom = 6.0
-bg_color = Color(0, 0, 0, 0.55)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health"]
+bg_color = Color(0.82, 0.18, 0.2, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
-[node name="PlayerHUD" type="Control" node_paths=PackedStringArray("bars_container", "crosshair", "health_row", "health_bar", "health_label", "stamina_bar", "stamina_label", "stamina_row", "prompt_label", "damage_overlay")]
+[node name="PlayerHUD" type="Control" unique_id=721614468 node_paths=PackedStringArray("bars_container", "crosshair", "health_row", "health_bar", "health_label", "stamina_bar", "stamina_label", "stamina_row", "prompt_label", "damage_overlay")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -67,7 +67,7 @@ stamina_row = NodePath("Margin/Bars/StaminaRow")
 prompt_label = NodePath("Prompt")
 damage_overlay = NodePath("DamageOverlay")
 
-[node name="DamageOverlay" type="ColorRect" parent="."]
+[node name="DamageOverlay" type="ColorRect" parent="." unique_id=493056353]
 visible = false
 material = SubResource("ShaderMaterial_vig")
 layout_mode = 1
@@ -78,7 +78,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Crosshair" type="CenterContainer" parent="."]
+[node name="Crosshair" type="CenterContainer" parent="." unique_id=37296156]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -93,7 +93,7 @@ dot_radius = 4.0
 outline_enabled = true
 outline_radius = 1.0
 
-[node name="Prompt" type="Label" parent="."]
+[node name="Prompt" type="Label" parent="." unique_id=30089475]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -105,6 +105,7 @@ offset_top = 56.0
 offset_right = 300.0
 offset_bottom = 104.0
 grow_horizontal = 2
+grow_vertical = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 30
@@ -113,7 +114,7 @@ text = "[E] Interact"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Margin" type="MarginContainer" parent="." unique_id=1487647639]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -125,16 +126,16 @@ mouse_filter = 2
 theme_override_constants/margin_left = 40
 theme_override_constants/margin_bottom = 40
 
-[node name="Bars" type="VBoxContainer" parent="Margin"]
+[node name="Bars" type="VBoxContainer" parent="Margin" unique_id=1419077787]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 10
 
-[node name="StaminaRow" type="HBoxContainer" parent="Margin/Bars"]
+[node name="StaminaRow" type="HBoxContainer" parent="Margin/Bars" unique_id=1992844024]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="StaminaBar" type="ProgressBar" parent="Margin/Bars/StaminaRow"]
+[node name="StaminaBar" type="ProgressBar" parent="Margin/Bars/StaminaRow" unique_id=1565065953]
 custom_minimum_size = Vector2(420, 22)
 layout_mode = 2
 mouse_filter = 2
@@ -143,7 +144,7 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_stamina")
 value = 100.0
 show_percentage = false
 
-[node name="ValueLabel" type="Label" parent="Margin/Bars/StaminaRow/StaminaBar"]
+[node name="ValueLabel" type="Label" parent="Margin/Bars/StaminaRow/StaminaBar" unique_id=222240272]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -157,11 +158,11 @@ text = "100 / 100"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HealthRow" type="HBoxContainer" parent="Margin/Bars"]
+[node name="HealthRow" type="HBoxContainer" parent="Margin/Bars" unique_id=358776150]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="HealthBar" type="ProgressBar" parent="Margin/Bars/HealthRow"]
+[node name="HealthBar" type="ProgressBar" parent="Margin/Bars/HealthRow" unique_id=722581708]
 custom_minimum_size = Vector2(420, 34)
 layout_mode = 2
 mouse_filter = 2
@@ -170,7 +171,7 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_health")
 value = 100.0
 show_percentage = false
 
-[node name="ValueLabel" type="Label" parent="Margin/Bars/HealthRow/HealthBar"]
+[node name="ValueLabel" type="Label" parent="Margin/Bars/HealthRow/HealthBar" unique_id=373264468]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
