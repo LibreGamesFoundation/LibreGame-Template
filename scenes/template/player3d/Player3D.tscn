@@ -13,7 +13,7 @@
 [ext_resource type="Script" uid="uid://fu4gysih4oyj" path="res://scenes/template/player3d/states/movement/fall_movement_state.gd" id="9_32kw7"]
 [ext_resource type="Script" uid="uid://cm2r1ghoo48hf" path="res://scripts/classes/nodes/resource_component.gd" id="10_wjedk"]
 [ext_resource type="Script" uid="uid://cykhbmvex4fcs" path="res://scripts/classes/nodes/interaction/interaction_component_3d.gd" id="12_47irt"]
-[ext_resource type="PackedScene" path="res://scenes/user_interface/hud/player_hud.tscn" id="12_hud"]
+[ext_resource type="PackedScene" uid="uid://uljv4lkm7h7x" path="res://scenes/user_interface/hud/player_hud.tscn" id="12_hud"]
 [ext_resource type="Script" uid="uid://ynfhimyu8eht" path="res://scripts/classes/nodes/boxes/hurtbox_3d.gd" id="13_hurt"]
 [ext_resource type="Script" uid="uid://oqv7oxibvbt6" path="res://scripts/classes/nodes/inventory_node.gd" id="14_inv"]
 
@@ -27,8 +27,14 @@ radius = 0.3
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_cefnb"]
 
-[node name="Player3D" type="CharacterBody3D" unique_id=968539437 node_paths=PackedStringArray("health_resource", "stamina_resource", "inventory", "movement_state_machine", "action_state_machine")]
+[node name="Player3D" type="CharacterBody3D" unique_id=968539437 node_paths=PackedStringArray("camera_controller", "analog_capture", "interaction_component", "health_resource", "stamina_resource", "inventory", "movement_state_machine", "action_state_machine")]
 script = ExtResource("1_u0osa")
+death_screen_delay = 0.6
+death_camera_drop = 0.2
+death_camera_roll = 20.0
+camera_controller = NodePath("CameraController3D")
+analog_capture = NodePath("AnalogCapture")
+interaction_component = NodePath("InteractionComponent3D")
 health_resource = NodePath("HealthNode")
 stamina_resource = NodePath("StaminaNode")
 inventory = NodePath("Inventory")
@@ -45,11 +51,12 @@ shape = SubResource("CapsuleShape3D_cefnb")
 script = ExtResource("2_8nhux")
 metadata/_custom_type_script = "uid://cjn8mvf5md8t7"
 
-[node name="CameraController3D" type="Node3D" parent="." unique_id=471264737 node_paths=PackedStringArray("player_controller", "analog_component")]
+[node name="CameraController3D" type="Node3D" parent="." unique_id=471264737 node_paths=PackedStringArray("player_controller", "analog_component", "camera")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 script = ExtResource("4_126mq")
 player_controller = NodePath("..")
 analog_component = NodePath("../AnalogCapture")
+camera = NodePath("Camera3D")
 metadata/_custom_type_script = "uid://bmegjucmuk5ya"
 
 [node name="Camera3D" type="Camera3D" parent="CameraController3D" unique_id=284531725]

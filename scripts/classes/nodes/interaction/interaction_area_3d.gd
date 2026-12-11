@@ -50,6 +50,9 @@ func interact(interactor : Node) -> bool:
 	use_count += 1
 	if debug: print("%s: interacted by %s (use %d)" % [name, interactor.name, use_count])
 	interacted.emit(interactor)
+	
+	if target: if target.has_method("interact"):
+		target.interact(interactor)
 
 	if max_uses > 0 and use_count >= max_uses:
 		interaction_enabled = false

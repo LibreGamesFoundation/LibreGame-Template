@@ -1,4 +1,4 @@
-class_name CameraController
+class_name CameraController3D
 extends Node3DExt
 ## Drives camera rotation, headbob, and held item sway from analog look input.
 ##

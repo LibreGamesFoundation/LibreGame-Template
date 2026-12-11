@@ -26,11 +26,11 @@ extends EntityBody3D
 
 @export_group("References")
 ## Camera rig animated on death. Defaults to the "CameraController3D" child.
-@export var camera_controller : Node3D
+@export var camera_controller : CameraController3D
 ## Look input, disabled on death. Defaults to the "AnalogCapture" child.
-@export var analog_capture : Node
+@export var analog_capture : AnalogCaptureNode
 ## Interaction, disabled on death. Defaults to the "InteractionComponent3D" child.
-@export var interaction_component : Node
+@export var interaction_component : InteractionComponent3D
 
 var _input_dir : Vector2 = Vector2.ZERO
 var _movement_velocity : Vector3 = Vector3.ZERO
